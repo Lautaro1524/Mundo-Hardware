@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Mundo Hardware</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+        <div class="sidebar-header">
+            <h4><i class="bi bi-shield-lock-fill"></i> Admin Panel</h4>
+            <p class="text-muted small" style="color: white;">Mundo Hardware</p>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#productos" class="nav-item" data-section="productos">
+                <i class="bi bi-box-seam"></i>
+                <span>Productos</span>
+            </a>
+            <a href="#agregar" class="nav-item" data-section="agregar">
+                <i class="bi bi-plus-circle"></i>
+                <span>Agregar Producto</span>
+            </a>
+            <a href="#categorias-admin" class="nav-item" data-section="categorias-admin">
+                <i class="bi bi-tags"></i>
+                <span>Categorías</span>
+            </a>
+            <a href="#configuracion" class="nav-item" data-section="configuracion">
+                <i class="bi bi-gear"></i>
+                <span>Configuración</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="../index.html" class="btn btn-outline-light btn-sm w-100 mb-2">
+                <i class="bi bi-house-fill"></i> Volver al Sitio
+            </a>
+            <button onclick="logout()" class="btn btn-danger btn-sm w-100">
+                <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="admin-content">
+        <!-- Top Bar -->
+        <div class="admin-topbar">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h3 id="sectionTitle">Dashboard</h3>
+                        <p class="text-muted mb-0" id="sectionSubtitle">Resumen general del sistema</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <span class="me-3">
+                            <i class="bi bi-person-circle"></i>
+                            <strong id="adminName">Admin</strong>
+                        </span>
+                        <span class="badge bg-success">
+                            <i class="bi bi-circle-fill"></i> En línea
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="admin-section active">
+            <div class="container-fluid">
+                <!-- Stats Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-primary">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalProducts">0</h3>
+                                <p>Total Productos</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-success">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="inStockProducts">0</h3>
+                                <p>En Stock</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-warning">
+                                <i class="bi bi-tag"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="onSaleProducts">0</h3>
+                                <p>En Oferta</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-info">
+                                <i class="bi bi-eye"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalViews">0</h3>
+                                <p>Vistas Totales</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Products -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="bi bi-clock-history"></i> Productos Recientes</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentProductsList"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Productos Section -->
+        <section id="productos" class="admin-section">
+            <div class="container-fluid">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="bi bi-box-seam"></i> Gestión de Productos</h5>
+                        <button class="btn btn-primary" onclick="showAddProductForm()">
+                            <i class="bi bi-plus-circle"></i> Nuevo Producto
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <!-- Filtros -->
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" id="searchProduct" placeholder="Buscar producto...">
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="filterCategory">
+                                    <option value="all">Todas las categorías</option>
+                                    <option value="computadoras">Computadoras</option>
+                                    <option value="notebooks">Notebooks</option>
+                                    <option value="placas">Placas de Video</option>
+                                    <option value="monitores">Monitores</option>
+                                    <option value="perifericos">Periféricos</option>
+                                    <option value="gabinetes">Gabinetes</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="filterStock">
+                                    <option value="all">Todos</option>
+                                    <option value="instock">En Stock</option>
+                                    <option value="outstock">Sin Stock</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-secondary w-100" onclick="clearProductFilters()">
+                                    <i class="bi bi-x-circle"></i> Limpiar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tabla de Productos -->
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Imagen</th>
+                                        <th>Nombre</th>
+                                        <th>Categoría</th>
+                                        <th>Precio</th>
+                                        <th>Stock</th>
+                                        <th>Oferta</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productsTableBody">
+                                    <!-- Se llenará dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Agregar Producto Section -->
+        <section id="agregar" class="admin-section">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="bi bi-plus-circle"></i> Agregar Nuevo Producto</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="addProductForm" novalidate>
+                                    <div class="row">
+                                        <!-- Nombre del Producto -->
+                                        <div class="col-md-8 mb-3">
+                                            <label for="productName" class="form-label">
+                                                <i class="bi bi-tag"></i> Nombre del Producto *
+                                            </label>
+                                            <input 
+                                                type="text" 
+                                                class="form-control" 
+                                                id="productName" 
+                                                placeholder="Ej: RTX 4090 Gaming"
+                                                required
+                                            >
+                                            <div class="invalid-feedback">
+                                                El nombre es obligatorio
+                                            </div>
+                                        </div>
+
+                                        <!-- Precio -->
+                                        <div class="col-md-4 mb-3">
+                                            <label for="productPrice" class="form-label">
+                                                <i class="bi bi-currency-dollar"></i> Precio (USD) *
+                                            </label>
+                                            <input 
+                                                type="number" 
+                                                class="form-control" 
+                                                id="productPrice" 
+                                                placeholder="599"
+                                                min="0"
+                                                step="0.01"
+                                                required
+                                            >
+                                            <div class="invalid-feedback">
+                                                El precio es obligatorio
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <!-- Categoría -->
+                                        <div class="col-md-6 mb-3">
+                                            <label for="productCategory" class="form-label">
+                                                <i class="bi bi-grid"></i> Categoría *
+                                            </label>
+                                            <select class="form-select" id="productCategory" required>
+                                                <option value="">Seleccionar categoría</option>
+                                                <option value="computadoras">Computadoras</option>
+                                                <option value="notebooks">Notebooks</option>
+                                                <option value="placas">Placas de Video</option>
+                                                <option value="monitores">Monitores</option>
+                                                <option value="perifericos">Periféricos</option>
+                                                <option value="gabinetes">Gabinetes</option>
+                                            </select>
+                                            <div class="invalid-feedback">
+                                                Selecciona una categoría
+                                            </div>
+                                        </div>
+
+                                        <!-- Marca -->
+                                        <div class="col-md-6 mb-3">
+                                            <label for="productBrand" class="form-label">
+                                                <i class="bi bi-award"></i> Marca *
+                                            </label>
+                                            <input 
+                                                type="text" 
+                                                class="form-control" 
+                                                id="productBrand" 
+                                                placeholder="Ej: NVIDIA, AMD, Intel"
+                                                required
+                                            >
+                                            <div class="invalid-feedback">
+                                                La marca es obligatoria
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Descripción -->
+                                    <div class="mb-3">
+                                        <label for="productDescription" class="form-label">
+                                            <i class="bi bi-text-paragraph"></i> Descripción del Producto
+                                        </label>
+                                        <textarea 
+                                            class="form-control" 
+                                            id="productDescription" 
+                                            rows="4"
+                                            placeholder="Describe las características principales del producto..."
+                                        ></textarea>
+                                    </div>
+
+                                    <!-- Imagen del Producto -->
+                                    <div class="mb-3">
+                                        <label for="productImage" class="form-label">
+                                            <i class="bi bi-image"></i> Imagen del Producto *
+                                        </label>
+                                        <input 
+                                            type="file" 
+                                            class="form-control" 
+                                            id="productImage" 
+                                            accept="image/*"
+                                            required
+                                        >
+                                        <div class="form-text">
+                                            Formatos aceptados: JPG, PNG, WebP (Máx. 5MB)
+                                        </div>
+                                        <div class="invalid-feedback">
+                                            La imagen es obligatoria
+                                        </div>
+                                        
+                                        <!-- Vista Previa -->
+                                        <div id="imagePreview" class="mt-3 d-none">
+                                            <p class="fw-bold">Vista Previa:</p>
+                                            <img id="previewImg" src="" alt="Preview" class="img-thumbnail" style="max-width: 300px;">
+                                            <button type="button" class="btn btn-sm btn-danger mt-2" onclick="removeImage()">
+                                                <i class="bi bi-x-circle"></i> Eliminar
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <!-- Stock -->
+                                        <div class="col-md-4 mb-3">
+                                            <label for="productStock" class="form-label">
+                                                <i class="bi bi-box"></i> Cantidad en Stock
+                                            </label>
+                                            <input 
+                                                type="number" 
+                                                class="form-control" 
+                                                id="productStock" 
+                                                placeholder="10"
+                                                min="0"
+                                                value="0"
+                                            >
+                                        </div>
+
+                                        <!-- Rating -->
+                                        <div class="col-md-4 mb-3">
+                                            <label for="productRating" class="form-label">
+                                                <i class="bi bi-star"></i> Calificación
+                                            </label>
+                                            <select class="form-select" id="productRating">
+                                                <option value="5" selected>5 Estrellas</option>
+                                                <option value="4">4 Estrellas</option>
+                                                <option value="3">3 Estrellas</option>
+                                                <option value="2">2 Estrellas</option>
+                                                <option value="1">1 Estrella</option>
+                                            </select>
+                                        </div>
+
+                                        <!-- Descuento -->
+                                        <div class="col-md-4 mb-3">
+                                            <label for="productDiscount" class="form-label">
+                                                <i class="bi bi-percent"></i> Descuento (%)
+                                            </label>
+                                            <input 
+                                                type="number" 
+                                                class="form-control" 
+                                                id="productDiscount" 
+                                                placeholder="0"
+                                                min="0"
+                                                max="100"
+                                                value="0"
+                                            >
+                                        </div>
+                                    </div>
+
+                                    <!-- Checkboxes -->
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="productInStock" checked>
+                                                <label class="form-check-label" for="productInStock">
+                                                    Producto disponible en stock
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="productOnSale">
+                                                <label class="form-check-label" for="productOnSale">
+                                                    Producto en oferta
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="productFeaturedOffer">
+                                                <label class="form-check-label" for="productFeaturedOffer">
+                                                    <i class="bi bi-star-fill text-warning"></i> Oferta Destacada (Carrusel)
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="productFeatured">
+                                                <label class="form-check-label" for="productFeatured">
+                                                    <i class="bi bi-award-fill text-primary"></i> Producto Destacado
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Botones -->
+                                    <div class="d-flex justify-content-between">
+                                        <button type="button" class="btn btn-secondary" onclick="resetProductForm()">
+                                            <i class="bi bi-x-circle"></i> Cancelar
+                                        </button>
+                                        <button type="submit" class="btn btn-success">
+                                            <i class="bi bi-check-circle"></i> Guardar Producto
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categorías Admin Section -->
+        <section id="categorias-admin" class="admin-section">
+            <div class="container-fluid">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="bi bi-tags"></i> Estadísticas por Categoría</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="categoryStats"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Configuración Section -->
+        <section id="configuracion" class="admin-section">
+            <div class="container-fluid">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="bi bi-gear"></i> Configuración del Sistema</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i>
+                            Aquí puedes configurar ajustes generales del sitio web.
+                        </div>
+                        
+                        <h6>Información de Contacto</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Número de WhatsApp</label>
+                                <input type="text" class="form-control" id="whatsappNumber" placeholder="+123 456 7890">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email de Contacto</label>
+                                <input type="email" class="form-control" id="contactEmail" placeholder="info@mundohardware.com">
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="saveSettings()">
+                            <i class="bi bi-save"></i> Guardar Configuración
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal de Edición -->
+    <div class="modal fade" id="editProductModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-pencil-square"></i> Editar Producto
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editProductForm">
+                        <input type="hidden" id="editProductId">
+                        <!-- Los campos se llenarán dinámicamente -->
+                        <div id="editFormContent"></div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="updateProduct()">Guardar Cambios</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../js/admin.js"></script>
+</body>
+</html>

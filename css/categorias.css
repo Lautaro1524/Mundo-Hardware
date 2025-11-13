@@ -1,0 +1,354 @@
+/* ==========================================
+   MUNDO HARDWARE - ESTILOS DE CATEGORÍAS
+   ========================================== */
+
+/* Category Header */
+.category-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1e 100%);
+    color: white;
+    padding: 120px 0 60px;
+    margin-top: 56px;
+    position: relative;
+    overflow: hidden;
+}
+
+.category-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 30% 50%, rgba(0, 123, 255, 0.2) 0%, transparent 50%);
+    animation: headerPulse 6s ease-in-out infinite;
+}
+
+@keyframes headerPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+.category-header h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.category-stats {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.category-stats span {
+    color: #007bff;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* Filter Sidebar */
+.filter-sidebar {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 80px;
+}
+
+.filter-title {
+    color: #1a1a2e;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #007bff;
+}
+
+.filter-section {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.filter-section:last-of-type {
+    border-bottom: none;
+}
+
+.filter-section h6 {
+    font-weight: bold;
+    color: #343a40;
+    margin-bottom: 1rem;
+}
+
+.form-check {
+    margin-bottom: 0.75rem;
+}
+
+.form-check-input {
+    cursor: pointer;
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.form-check-input:checked {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.form-check-label {
+    cursor: pointer;
+    margin-left: 0.5rem;
+    color: #495057;
+    transition: color 0.2s ease;
+}
+
+.form-check-label:hover {
+    color: #007bff;
+}
+
+/* Price Range */
+.price-range {
+    padding: 0.5rem 0;
+}
+
+.form-range {
+    cursor: pointer;
+}
+
+.form-range::-webkit-slider-thumb {
+    background: #007bff;
+    cursor: pointer;
+}
+
+.form-range::-moz-range-thumb {
+    background: #007bff;
+    cursor: pointer;
+}
+
+/* Products Grid */
+#productsGrid {
+    min-height: 400px;
+}
+
+.product-card-list {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 2rem;
+}
+
+.product-card-list .product-img {
+    width: 250px;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product-card-list .product-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* View Toggle */
+.btn-group .btn {
+    padding: 0.5rem 1rem;
+}
+
+.btn-group .btn.active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+/* Sort Select */
+#sortBy {
+    padding: 0.5rem 1rem;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#sortBy:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Product Card Enhancements */
+.product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #28a745;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    z-index: 10;
+}
+
+.product-badge.out-of-stock {
+    background: #6c757d;
+}
+
+.product-rating {
+    color: #ffc107;
+    margin: 0.5rem 0;
+}
+
+.product-rating i {
+    font-size: 0.9rem;
+}
+
+/* Pagination */
+.pagination {
+    margin-top: 2rem;
+}
+
+.pagination .page-link {
+    color: #007bff;
+    border: 2px solid #e9ecef;
+    margin: 0 0.25rem;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.pagination .page-link:hover {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+    transform: translateY(-2px);
+}
+
+.pagination .page-item.active .page-link {
+    background: #007bff;
+    border-color: #007bff;
+}
+
+/* Loading State */
+.loading-spinner {
+    text-align: center;
+    padding: 3rem;
+}
+
+.loading-spinner .spinner-border {
+    width: 3rem;
+    height: 3rem;
+    color: #007bff;
+}
+
+/* No Results */
+.no-results {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.no-results i {
+    font-size: 5rem;
+    color: #6c757d;
+    margin-bottom: 1rem;
+}
+
+.no-results h3 {
+    color: #343a40;
+    margin-bottom: 1rem;
+}
+
+.no-results p {
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+/* Animations */
+.product-card {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Filter Buttons */
+.filter-sidebar .btn {
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.filter-sidebar .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .filter-sidebar {
+        position: static;
+        margin-bottom: 2rem;
+    }
+
+    .category-header h1 {
+        font-size: 2rem;
+    }
+
+    .category-stats {
+        margin-top: 1rem;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .product-card-list {
+        flex-direction: column;
+    }
+
+    .product-card-list .product-img {
+        width: 100%;
+        height: 250px;
+    }
+
+    .filter-section {
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* Quick View Modal (for future enhancement) */
+.quick-view-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product-card:hover .quick-view-btn {
+    opacity: 1;
+}
+
+/* Compare Button */
+.compare-checkbox {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+}
+
+.compare-checkbox input[type="checkbox"] {
+    width: 1.5rem;
+    height: 1.5rem;
+}
